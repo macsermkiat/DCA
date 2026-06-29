@@ -20,12 +20,13 @@ interface Series {
   label: string;
   className: string; // carries colour + dash via CSS
   dash: string; // explicit dash so greyscale still distinguishes lines
+  labelDy: number; // nudge end-labels apart where lines converge near y=0
 }
 
 const SERIES: readonly Series[] = [
-  { key: "model", label: "Model", className: "series--model", dash: "none" },
-  { key: "treatAll", label: "Treat all", className: "series--treat-all", dash: "8 5" },
-  { key: "treatNone", label: "Treat none", className: "series--treat-none", dash: "2 5" },
+  { key: "model", label: "Model", className: "series--model", dash: "none", labelDy: -4 },
+  { key: "treatAll", label: "Treat all", className: "series--treat-all", dash: "8 5", labelDy: 0 },
+  { key: "treatNone", label: "Treat none", className: "series--treat-none", dash: "2 5", labelDy: 15 },
 ];
 
 const PERCENT = (v: number) => `${Math.round(v * 100)}%`;
@@ -153,7 +154,7 @@ export default function DecisionCurveChart({
                 key={s.key}
                 className={`chart__end-label ${s.className}`}
                 x={Math.min(cx + 8, scales.innerWidth + 84)}
-                y={cy}
+                y={cy + s.labelDy}
                 dy="0.32em"
               >
                 {s.label}

@@ -20,8 +20,10 @@ test("navigating to a section moves focus to its <h1>", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: /Threshold/ }).first().click();
   await expect(page).toHaveURL(/#\/threshold$/);
-  const tag = await page.evaluate(() => document.activeElement?.tagName);
-  expect(tag).toBe("H1");
+  // Focus is moved by a post-render effect; poll until it settles on the <h1>.
+  await expect
+    .poll(() => page.evaluate(() => document.activeElement?.tagName))
+    .toBe("H1");
   await expect(page.getByRole("heading", { level: 1, name: /Threshold probability/i })).toBeVisible();
 });
 
