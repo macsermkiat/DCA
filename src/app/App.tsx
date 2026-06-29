@@ -11,7 +11,9 @@ import NotFound from "../pages/NotFound";
 // static host such as GitHub Pages.
 export default function App() {
   return (
-    <HashRouter>
+    <HashRouter
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+    >
       <Layout>
         <Routes>
           <Route path="/" element={<Intro />} />
