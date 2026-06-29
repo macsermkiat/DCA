@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Decision curve">
+  <rect width="32" height="32" rx="7" fill="#fbf7f0"/>
+  <!-- y axis -->
+  <line x1="7" y1="5" x2="7" y2="26" stroke="#5c5048" stroke-width="1.4"/>
+  <!-- x axis -->
+  <line x1="7" y1="26" x2="28" y2="26" stroke="#5c5048" stroke-width="1.4"/>
+  <!-- treat-all reference (orange, descending) -->
+  <line x1="7" y1="12" x2="27" y2="25" stroke="#b4530a" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <!-- model decision curve (blue) -->
+  <path d="M7 12 Q13 11 17 16 T27 24" fill="none" stroke="#1b4965" stroke-width="2"/>
+</svg>
