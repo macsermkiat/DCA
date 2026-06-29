@@ -40,7 +40,7 @@ export default function Intro() {
           at the threshold probabilities where real treatment decisions are made.
           This explainer builds the intuition for <strong>net benefit</strong> and
           the <strong>decision curve</strong>, then hands you a live playground that
-          rebuilds the paper's Figure&nbsp;2 by hand.
+          recreates the paper's Figure&nbsp;2 as a raw, pointwise decision curve.
         </p>
         <p className="hero__cta">
           <Link className="button button--primary" to="/threshold">

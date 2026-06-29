@@ -59,9 +59,15 @@ exactly (to rounding).
 | 9      | 0.007     | 0.048            | 0.041          | 41                                     |
 | 10     | −0.004    | 0.044            | 0.048          | 43                                     |
 
-Extra hand-checked point (paper text, pt = 2%): treat-all = 0.0780, model =
-0.0782 — model and treat-all are nearly identical at the low end because the
-model's minimum predicted risk is 1.8%.
+Extra reference point (paper text, pt = 2%): treat-all = 0.0780, model = 0.0782
+— model and treat-all are nearly identical at the low end because the model's
+minimum predicted risk is 1.8%. The frozen cohort reproduces this within the
+±0.005 policy (it computes treat-all = 0.0780 and model ≈ 0.0797), not to the
+paper's fourth decimal; the calibration tests assert the ±0.005 tolerance, not
+the exact text value. (Note: the calibrated cohort lands at AUC ≈ 0.81, the top
+of the 0.80 ± 0.01 band — a genuinely calibrated cohort spanning 1.8–84.3% sits
+slightly above 0.80; calibration is prioritised over hitting AUC exactly, per
+the "calibrated risks, not just AUC-matched" constraint.)
 
 ## Figure-provenance policy
 

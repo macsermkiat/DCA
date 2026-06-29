@@ -42,9 +42,10 @@ export default function Playground() {
     <Lesson path="/playground">
       <h1>Decision-curve playground</h1>
       <p className="lede">
-        This rebuilds Vickers &amp; Elkin's Figure&nbsp;2 from a calibrated,
-        902-patient SVI cohort. Move the one slider and watch the 2×2 table, the
-        net-benefit readout, and the curve respond together.
+        This recreates Vickers &amp; Elkin's Figure&nbsp;2 as a raw, pointwise
+        decision curve from a calibrated, 902-patient SVI cohort. Move the one
+        slider and watch the 2×2 table, the net-benefit readout, and the curve
+        respond together.
       </p>
 
       <aside className="callout" aria-label="How to read this">

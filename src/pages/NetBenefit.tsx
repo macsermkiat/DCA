@@ -53,8 +53,9 @@ export default function NetBenefit() {
         need no model at all. <strong>Treat none</strong> never treats: it has no
         true and no false positives, so its net benefit is exactly 0 at every
         threshold. <strong>Treat all</strong> treats everyone, catching every
-        event (the true-positive rate becomes the prevalence) at the cost of a
-        false positive for every non-event:
+        event — the true-positive rate becomes the <em>prevalence</em> (the share
+        of men who truly have SVI, 87/902 ≈ 9.6%) — at the cost of a false
+        positive for every non-event:
       </p>
       <Formula name="treatAll" />
       <p>

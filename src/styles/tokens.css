@@ -35,11 +35,13 @@
   --color-warn: #9a5b00;
 
   /* Chart series — distinguishable in greyscale via luminance + stroke pattern.
-     Never rely on hue alone; charts also add inline end-labels. */
+     Never rely on hue alone; charts also add inline end-labels. The series hues
+     are kept distinct from the UI accent so a chart line is never confused with
+     interface chrome (slider value, active nav, links). */
   --c-model: #1b4965; /* deep blue, solid */
-  --c-treat-all: #b4530a; /* orange, dashed */
+  --c-treat-all: #a23522; /* brick red, dashed (not the burnt-orange UI accent) */
   --c-treat-none: #4a4039; /* dark grey, dotted */
-  --c-band: rgba(180, 83, 10, 0.1); /* clinical pt band fill */
+  --c-band: rgba(90, 80, 72, 0.12); /* clinical pt band — neutral warm grey */
   --c-grid: #ece3d6;
   --c-axis: #6b5f54;
 

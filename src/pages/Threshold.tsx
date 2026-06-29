@@ -20,7 +20,14 @@ export default function Threshold() {
 
       <h2>Choosing p<sub>t</sub> is choosing an exchange rate</h2>
       <p>
-        Set a decision tree for "treat" versus "don't treat" equal at the
+        Start with the paper's surgeon. They would dissect the seminal-vesicle tip
+        once the predicted risk of invasion reaches <strong>10%</strong>. Whether
+        they say so or not, that choice declares a missed invasion to be{" "}
+        <strong>nine times</strong> worse than an unnecessary dissection. Where does
+        "nine" come from?
+      </p>
+      <p>
+        Set the decision tree for "treat" versus "don't treat" equal at the
         indifference point and the algebra collapses to a single ratio (Vickers
         &amp; Elkin, 2006, Eq. 1): the <strong>odds</strong> of the threshold
         equal the harm of a false positive relative to the benefit of a true
@@ -28,16 +35,11 @@ export default function Threshold() {
       </p>
       <Formula name="thresholdOdds" />
       <p>
-        Read the other way round, the same equation says how many times worse a
-        false negative is than a false positive:
+        Read the other way round, the same equation gives how many times worse a
+        false negative is than a false positive. At p<sub>t</sub> = 10% that is
+        (1 − 0.1)/0.1 = 9 — exactly the surgeon's figure:
       </p>
       <Formula name="fnTimesWorse" />
-      <p>
-        So a surgeon who would dissect the seminal-vesicle tip at a 10% risk of
-        invasion is, whether they say so or not, judging a missed invasion to be{" "}
-        <strong>nine times</strong> worse than an unnecessary dissection — exactly
-        the example the paper uses.
-      </p>
 
       <h2>Feel the trade-off</h2>
       <p className="muted">
