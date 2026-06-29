@@ -1,4 +1,5 @@
 import type { Confusion } from "../engine/types";
+import { useDebouncedValue } from "../hooks/useDebouncedValue";
 
 // Semantic 2x2 as a real <table> with row and column headers, so the structure
 // is announced to screen readers. Cells are distinguished by label, not colour.
@@ -10,8 +11,17 @@ export default function ConfusionMatrix({
   pt: number;
 }) {
   const percent = Math.round(pt * 100);
+  // Announce the SETTLED counts (debounced) so screen-reader users hear the 2x2
+  // update alongside the net-benefit readout, not a flood while dragging.
+  const settled = useDebouncedValue({ conf, percent }, 300);
   return (
-    <table className="cm">
+    <>
+      <p className="visually-hidden" aria-live="polite">
+        At threshold {settled.percent} percent: {settled.conf.tp} true positives,{" "}
+        {settled.conf.fp} false positives, {settled.conf.fn} false negatives,{" "}
+        {settled.conf.tn} true negatives.
+      </p>
+      <table className="cm">
       <caption className="cm__caption">
         Classification at p<sub>t</sub> = {percent}% — predict positive when the
         model's risk is at least {percent}%.
@@ -58,5 +68,6 @@ export default function ConfusionMatrix({
         </tr>
       </tbody>
     </table>
+    </>
   );
 }

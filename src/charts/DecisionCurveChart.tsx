@@ -146,6 +146,24 @@ export default function DecisionCurveChart({
 
           {/* inline end-labels (greyscale-safe identification) */}
           {SERIES.map((s) => {
+            // Treat-none is a flat line at y=0 spanning the chart; label it inline
+            // near the left-centre so it never collides with the model label where
+            // the lines converge at the right edge.
+            if (s.key === "treatNone") {
+              const lx = scales.x(xDomain[0] + (xDomain[1] - xDomain[0]) * 0.3);
+              return (
+                <text
+                  key={s.key}
+                  className={`chart__end-label ${s.className}`}
+                  x={lx}
+                  y={scales.y(0) + s.labelDy}
+                  textAnchor="middle"
+                  dy="0.32em"
+                >
+                  {s.label}
+                </text>
+              );
+            }
             const p = lastVisible(points, s.key, yMin);
             if (!p) return null;
             const { cx, cy } = pointToPixel(p.pt, p[s.key], scales);
