@@ -1,0 +1,101 @@
+/* ---------- Formula blocks (build-time KaTeX) ---------- */
+.formula {
+  margin-block: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
+.formula .katex-display {
+  margin: 0;
+}
+.formula .katex {
+  font-size: 1.15em;
+  color: var(--color-text);
+}
+
+/* ---------- Figure demo (scale + slider) ---------- */
+.figure-demo {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  margin-block: var(--space-5);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.figure-demo .slider {
+  width: 100%;
+  max-width: 32rem;
+  box-shadow: none;
+}
+
+/* ---------- Balance scale figure ---------- */
+.scale {
+  margin: 0;
+  text-align: center;
+}
+.scale__svg {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+}
+.scale__post {
+  fill: var(--color-text-muted);
+}
+.scale__base {
+  fill: var(--color-text-muted);
+}
+.scale__pivot {
+  fill: var(--color-accent);
+}
+.scale__beam-group {
+  transition: transform 0.3s ease;
+}
+.scale__beam {
+  stroke: var(--color-text);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.scale__cord {
+  stroke: var(--color-text-muted);
+  stroke-width: 1.5;
+}
+.scale__pan {
+  stroke: #fff;
+  stroke-width: 2;
+}
+.scale__pan--fp {
+  fill: var(--c-treat-none);
+}
+.scale__pan--fn {
+  fill: var(--color-accent);
+}
+.scale__pan-label {
+  fill: var(--color-text);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+}
+.scale__pan-weight {
+  fill: var(--color-text-muted);
+  font-size: 11px;
+  font-family: var(--font-sans);
+}
+.scale__caption {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  max-width: 46ch;
+  margin: var(--space-3) auto 0;
+}
+
+/* ---------- Intro orienting chart ---------- */
+.intro-figure {
+  margin-block: var(--space-5);
+}
+.intro-figure .chart {
+  box-shadow: var(--shadow-lg);
+}
