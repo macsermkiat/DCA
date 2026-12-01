@@ -128,3 +128,5 @@ with or endorsed by the authors.
 
 [MIT](LICENSE) for this project's code, copy, and recreated figures. The 2006
 paper is the intellectual source and is cited, not redistributed.
+
+Built by Sermkiat Lolak, MD, PhD · Part of ProtoCol Interactive Methodology Explainers — plan your full study protocol & validated sample size at https://www.protocol.med
